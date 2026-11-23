@@ -1,0 +1,12 @@
+{
+  "project": "continuity-loop",
+  "display_name": "Continuity Loop",
+  "version": "0.2.0",
+  "active_version": "0.2.0",
+  "status": "release-candidate",
+  "production_branch": "main",
+  "github_repo": "giugiu-a11y/continuity-loop-preview",
+  "updated_at": "2026-07-25",
+  "visibility": "private",
+  "notes": "Independent Continuity Loop release candidate. The private repository target is giugiu-a11y/continuity-loop-preview. The distribution and preferred CLI use continuity-loop; doneproof-continuity, agent-resume-guard, the Python module, local state, schemas, and adapter identifiers remain compatible."
+}

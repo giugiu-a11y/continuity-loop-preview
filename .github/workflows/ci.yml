@@ -1,0 +1,39 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: ${{ matrix.python-version }}
+      - run: python -m pip install --upgrade pip
+      - run: python -m pip install -e ".[dev]"
+      - run: ruff check .
+      - run: ruff format --check .
+      - run: pytest
+      - run: python -m compileall -q src tests
+      - run: bash scripts/privacy_check.sh
+      - run: python -m build
+      - run: python -m twine check dist/*
+      - run: continuity-loop --version
+      - run: doneproof-continuity --version
+      - run: agent-resume-guard --version
+      - run: continuity-loop --root /tmp/continuity-loop-ci init --force
+      - run: continuity-loop --root /tmp/continuity-loop-ci ingest --adapter-export examples/multi-lineage-adapter-export.json
+      - run: continuity-loop --root /tmp/continuity-loop-ci pick-session --format json | python -c 'import json,sys; payload=json.load(sys.stdin); assert payload["selected_root_session_id"] == "20260417_busy_root"'
+      - run: continuity-loop --root /tmp/continuity-loop-ci doctor --format json | python -c 'import json,sys; payload=json.load(sys.stdin); assert payload["ok"] is True; assert payload["context_dir"] == ".agent-resume"'
+      - run: bash scripts/prepublish_check.sh

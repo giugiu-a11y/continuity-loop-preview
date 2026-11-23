@@ -1,0 +1,77 @@
+[build-system]
+requires = ["setuptools>=82.0.1", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "continuity-loop"
+version = "0.2.0"
+description = "Select agent sessions by actual activity, sanitize handoffs, and warn when a sanitized handoff is stale."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [
+  { name = "Continuity Loop contributors" }
+]
+keywords = [
+  "ai-agents",
+  "agent-memory",
+  "agentops",
+  "continuity",
+  "context-engineering",
+  "handoff",
+  "hermes",
+  "multi-agent",
+  "openclaw",
+  "recall",
+  "safe-resume"
+]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Software Development :: Quality Assurance",
+  "Topic :: Software Development :: Libraries :: Python Modules"
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/giugiu-a11y/continuity-loop-preview"
+Repository = "https://github.com/giugiu-a11y/continuity-loop-preview"
+Issues = "https://github.com/giugiu-a11y/continuity-loop-preview/issues"
+Documentation = "https://github.com/giugiu-a11y/continuity-loop-preview/tree/main/docs"
+
+[project.optional-dependencies]
+dev = [
+  "build>=1.5.0,!=1.5.1",
+  "pytest>=9.0.3",
+  "ruff>=0.15.12",
+  "twine>=6.2.0"
+]
+
+[project.scripts]
+agent-resume-guard = "ai_agent_resume_guard.cli:main"
+doneproof-continuity = "ai_agent_resume_guard.cli:doneproof_main"
+continuity-loop = "ai_agent_resume_guard.cli:continuity_main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+ai_agent_resume_guard = ["schemas/*", "templates/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+ignore = ["UP006", "UP007"]
