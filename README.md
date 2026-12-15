@@ -48,18 +48,26 @@ Continuity Loop does not execute your agent, detect infinite execution loops, pr
 
 ## Quick Start
 
-Requires Python 3.10+.
+Requires Python 3.10+. The commands below use a POSIX shell (macOS or Linux).
 
 ```bash
 git clone https://github.com/giugiu-a11y/continuity-loop-preview.git
 cd continuity-loop-preview
-python3 -m pip install -e ".[dev]"
-
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install .
 continuity-loop init
 continuity-loop ingest --adapter-export examples/multi-lineage-adapter-export.json
 continuity-loop pick-session --format json
 continuity-loop doctor
 ```
+
+The example should select `20260417_busy_root`: it has the latest human activity,
+even though its session ID sorts before the others. The newer tool and cron
+entries are ignored by default. The example uses synthetic data and writes local
+state in `.agent-resume/`; it does not start an agent.
+
+To try your own data, follow the [adapter export guide](docs/ADAPTER_CONTRACT.md).
 
 ## Commands
 
